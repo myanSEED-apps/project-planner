@@ -1436,7 +1436,8 @@
           scale: 'week',
           zoom: 1,
           fit: false,
-          projects: rows.map(([name, tasks], i) => ({
+          projects: [], /* Start with a clean planner; projects are created by the user. */
+          /* projects: rows.map(([name, tasks], i) => ({
             id: uid(),
             name,
             owners: i === 4 ? ['Min Thu Khaing', 'Naing Myo Htet'] : ['Min Thu Khaing'],
@@ -1445,7 +1446,7 @@
             glyph: glyphs[i],
             collapsed: false,
             tasks: tasks.map(([name, l, r]) => ({ id: uid(), name, start: iso(a + l), end: iso(a + r) })),
-          })),
+          })), */
         };
       }
       const columns = [
@@ -1628,8 +1629,7 @@
       }
 
       // Only a pending draft and the file permission handle are cached in the browser.
-      const DRAFT = 'spanwork.csv.draft.v1',
-        LEGACY = 'spanwork.timeline.v1';
+      const DRAFT = 'spanwork.csv.draft.v2';
       let state = sample(),
         dirty = false,
         baseline = null,
@@ -1644,12 +1644,6 @@
           state = decodePlanner(draft.csv);
           baseline = draft.base;
           dirty = true;
-        } else {
-          const old = JSON.parse(localStorage.getItem(LEGACY));
-          if (old) {
-            state = decodePlanner(encodePlanner(old));
-            dirty = true;
-          }
         }
       } catch {}
       const APPEARANCE = 'spanwork.appearance.v1';
