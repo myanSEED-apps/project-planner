@@ -2401,7 +2401,7 @@
         openDialog(
           p ? 'Edit project' : 'New project',
           nameField('Project name', p?.name || '', 'e.g. Product launch') +
-            '<label class="field">Responsible people<input id="owners" placeholder="e.g. Min Thu Khaing, Naing Myo Htet" value="' +
+            '<label class="field">Responsible people<input id="owners" placeholder="e.g. Alex Morgan, Jamie Lee" value="' +
             esc((p?.owners || []).join(', ')) +
             '"><small>Separate multiple names with commas.</small></label><label class="field">Tags<input id="project-tags" placeholder="e.g. Priority, Design" value="' +
             esc((p?.tags || []).join(', ')) +
